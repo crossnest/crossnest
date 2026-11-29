@@ -1,0 +1,22 @@
+{# Canonical visible Step 4 for all calculators with 3 fixed factors. #}
+<div class="cn-step4 cn-step4-3f" data-fixed-count="3"{% if engine == 'special33' %} id="pair-stage-3"{% elif engine == 'special21' %} id="stage-3"{% endif %}>
+ <section class="panel cn-step4-left stageLeft">
+   <div class="cn-step4-heading"><h2><span class="cn-step4-number">4</span> Expected outcomes for the factorial design</h2>
+     <div class="cn-step4-tabs" role="tablist" aria-label="Mean input mode">
+       {% if engine == 'special33' %}<button type="button" class="tab active" id="meanTabCells" role="tab" aria-selected="true">Cell means</button><button type="button" class="tab" id="meanTabEffects" role="tab" aria-selected="false">Factorial effects</button>
+       {% elif engine == 'special21' or engine == 'special12' %}<button type="button" class="tab active" data-mean-mode="cells" aria-selected="true">Cell means</button><button type="button" class="tab" data-mean-mode="effects" aria-selected="false">Factorial effects</button>
+       {% else %}<div id="meanTabs" class="cn-step4-means-tabs"><button type="button" class="tab active" data-means="cells">Cell means</button><button type="button" class="tab" data-means="effects">Factorial effects</button></div>{% endif %}
+     </div></div>
+   {% if engine == 'special33' %}
+<div id="meanCellArea"><div class="meansGrid" id="meanPanels"></div></div>
+<div id="meanEffectArea" hidden><div class="effectGrid" id="meanEffectsFields"></div></div>
+   {% else %}
+<div id="meanInputs" class="cn-step4-mean-inputs"></div>
+   {% endif %}
+   <p class="cn-step4-explainer">Raw factorial contrasts are differences between cell means; higher-order interactions are differences of lower-order contrasts.</p>
+ </section>
+ <section class="panel cn-step4-right stageRight"><div class="cn-step4-heading"><h2{% if engine == 'generic' %} id="graphTitle"{% endif %}>Three-way interaction preview</h2><div class="cn-step4-tabs" role="tablist" aria-label="Graph style"><button type="button" class="tab active" data-chart="line" aria-selected="true">Lines</button><button type="button" class="tab" data-chart="bar" aria-selected="false">Bars</button></div></div>
+   {% if engine == 'special33' %}<div id="graphs" class="cn-step4-graph cn-step4-graph-3f"></div><div id="cn33GraphLegend" class="cn-step4-legend"></div>{% else %}<div id="graphPanels" class="cn-step4-graph cn-step4-graph-3f"></div><div id="graphLegend" class="cn-step4-legend"></div>{% endif %}
+   <p class="cn-step4-graph-note">Illustrative expected means, not computed power.</p>
+ </section>
+</div>

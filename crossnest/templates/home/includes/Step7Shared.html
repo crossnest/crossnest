@@ -1,0 +1,86 @@
+{# Canonical Monte Carlo presentation. Engine-specific IDs are retained for R exporter compatibility. #}
+<section class="cn-step7 panel mcSection mc" id="monte-carlo-section" aria-labelledby="cnStep7Heading" data-engine="{{ engine }}" data-random-units="{{ random_units }}">
+  <div class="cn-step7-head"><h2 id="cnStep7Heading"><span class="cn-step7-number">7</span>Monte Carlo power simulation</h2><span class="cn-step7-chip">Copy R code · No browser simulation</span></div>
+  {% include "home/includes/crossnest_monte_carlo_intro.html" %}
+  <div class="cn-step7-columns mcColumns">
+    <div class="cn-step7-settings mcLeft cn33MCSettings">
+      <h3>Simulation settings</h3>
+      <div id="mcDesignCode" class="cn-step7-design-code"></div>
+      <div class="cn-step7-options">
+        {% if engine == "special21" %}
+        <div><label for="mcNSim">Simulated datasets</label><input id="mcNSim" type="number" min="1" step="100" value="1000"></div>
+        <div><label for="mcSeed">Random seed</label><input id="mcSeed" type="number" value="12345"></div>
+        {% elif engine == "special12" %}
+        <div><label for="mcNSim">Simulated datasets</label><input id="mcNSim" type="number" min="1" step="100" value="1000"></div>
+        <div><label for="mcSeed">Random seed</label><input id="mcSeed" type="number" value="12345"></div>
+        {% elif engine == "special33" %}
+        <div><label for="mcNsim">Simulated datasets</label><input id="mcNsim" type="number" min="1" step="100" value="1000"></div>
+        <div><label for="mcSeed">Random seed</label><input id="mcSeed" type="number" value="12345"></div>
+        {% else %}
+        <div><label for="mcNsim">Simulated datasets</label><input id="mcNsim" type="number" min="1" step="100" value="1000"></div>
+        <div><label for="mcSeed">Random seed</label><input id="mcSeed" type="number" value="12345"></div>
+        {% endif %}
+        <div><label for="cnMCAlpha">Significance level α (synchronized with Section 6)</label><input id="cnMCAlpha" type="number" min="0.000001" max="0.5" step="any" value="0.05" aria-label="Significance level, synchronized with Section 6"></div>
+      </div>
+      <div class="cn-step7-controls" hidden aria-hidden="true">
+        {% if engine == "special21" %}
+        <select id="mcScope"><option value="target">Selected</option><option value="all" selected>All</option></select>
+        <select id="mcTest"><option value="t">Satterthwaite t</option></select>
+        <input id="mcCI" type="hidden" value="0.95">
+        {% elif engine == "special12" %}
+        <select id="mcScope"><option value="target">Selected</option><option value="all" selected>All</option></select>
+        <select id="mcTest"><option value="t">Satterthwaite t</option></select>
+        <input id="mcCI" type="hidden" value="0.95">
+        {% elif engine == "special33" %}
+        <select id="mcScope"><option value="selected">Selected</option><option value="all" selected>All</option></select>
+        <select id="mcMethod"><option value="sa">Satterthwaite</option></select>
+        <input id="mcCi" type="hidden" value="95">
+        <select id="mcFailureHandling"><option value="report">Report failures</option></select>
+        {% else %}
+        <select id="mcScope"><option value="selected">Selected</option><option value="all" selected>All</option></select>
+        <select id="mcMethod"><option value="sa">Satterthwaite</option></select>
+        <input id="mcCI" type="hidden" value="95">
+        <select id="mcFailure"><option value="report">Report failures</option><option value="failure">Count failures as non-rejections</option></select>
+        {% endif %}
+      </div>
+      <div class="cn-step7-sample-heading"><h3>Adjusted random units<span id="cnStep7RepeatSuffix" hidden> and repetitions</span></h3>
+        {% if engine == "special21" or engine == "special12" %}
+        <button id="resetMcSizes" type="button" class="cn-step7-reset">Use sizes from Section 6</button>
+        {% elif engine == "special33" %}
+        <button id="mcResetCounts" type="button" class="cn-step7-reset">Use sizes from Section 6</button>
+        {% else %}<button id="resetMc" type="button" class="cn-step7-reset">Use sizes from Section 6</button>{% endif %}
+      </div>
+      <div class="cn-step7-count-grid">
+        {% if engine == "special21" %}
+        <div><label for="mcP" id="mcPLabel">Participants (P)</label><input id="mcP" type="number" min="2" value="80"></div>
+        <div><label for="mcM">Trials per observed cell (m)</label><input id="mcM" type="number" min="1" value="8"></div>
+        <div class="cn-step7-block"><label for="mcB">Independent blocks (b)</label><input id="mcB" type="number" min="2" value="2"></div>
+        {% elif engine == "special12" %}
+        <div><label for="mcNP" id="mcPLabel">Participants (P)</label><input id="mcNP" type="number" min="2" value="40"></div>
+        <div><label for="mcNQ" id="mcQLabel">Targets (Q)</label><input id="mcNQ" type="number" min="2" value="20"></div>
+        <div><label for="mcM">Trials per observed cell (m)</label><input id="mcM" type="number" min="1" value="2"></div>
+        <div class="cn-step7-block" id="mcBlocksBox"><label for="mcB">Independent blocks (b)</label><input id="mcB" type="number" min="2" value="3"></div>
+        {% elif engine == "special33" %}
+        <div><label id="mcCountPLabel" for="mcCountP">Participants (P)</label><input type="number" id="mcCountP" value="24" min="2"></div>
+        <div><label id="mcCountQLabel" for="mcCountQ">Targets (Q)</label><input type="number" id="mcCountQ" value="8" min="2"></div>
+        <div><label id="mcCountRLabel" for="mcCountR">Random units (R)</label><input type="number" id="mcCountR" value="8" min="2"></div>
+        <div><label for="mcCountM">Trials per observed cell (m)</label><input type="number" id="mcCountM" value="1" min="1"></div>
+        <div class="cn-step7-block"><label for="mcCountB">Independent blocks (b)</label><input type="number" id="mcCountB" value="2" min="1"></div>
+        {% else %}
+        <div id="mcCounts" class="cn-step7-generic-counts"></div>
+        {% endif %}
+      </div>
+      {% if engine == "special21" %}<span id="mcDesignBlocks" class="cn-step7-engine-hidden"></span><span id="mcCodeNote" class="cn-step7-engine-hidden"></span>{% endif %}
+      {% if engine == "special33" %}<div id="mcSizeSummary" class="cn-step7-engine-hidden"></div><p id="mcCountNote" class="cn-step7-engine-hidden"></p><p id="mcCompatibility" class="cn-step7-engine-hidden"></p><div id="cn33RotationMCNotice" hidden></div>{% endif %}
+    </div>
+    <div class="cn-step7-code">
+      <div class="cn-step7-code-heading"><h3>R simulation code</h3>
+        {% if engine == "special33" %}<button id="mcCopyCode" type="button" class="cn-step7-copy">Copy simulation code</button>
+        {% else %}<button id="copyMc" type="button" class="cn-step7-copy">Copy simulation code</button>{% endif %}</div>
+      {% if engine == "special33" %}<textarea id="mcRPreview" class="mcCodeEditor" readonly spellcheck="false" aria-label="Generated R simulation code"></textarea><span id="mcCopyStatus" role="status"></span>
+      {% else %}<textarea id="mcCode" class="mcCodeEditor" readonly spellcheck="false" aria-label="Generated R simulation code"></textarea>
+       {% if engine == "generic" %}<span id="mcCopyStatus" role="status"></span>{% else %}<span id="mcStatus" role="status"></span>{% endif %}
+      {% endif %}
+    </div>
+  </div>
+</section>

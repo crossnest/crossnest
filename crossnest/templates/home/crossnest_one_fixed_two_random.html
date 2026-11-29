@@ -1,0 +1,56 @@
+{% extends "crossnest/base.html" %}
+{% load static %}
+{% block content2 %}
+<link rel="stylesheet" href="{% static 'crossnest/css/df-mode.css' %}?v=20261126-df01">
+<link rel="stylesheet" href="{% static 'crossnest/css/r-code-highlight.css' %}?v=20261129-step7b">
+<link rel="stylesheet" href="{% static 'crossnest/css/simr-options.css' %}?v=20261126-25">
+<link rel="stylesheet" href="{% static 'crossnest/css/simr-script-mode.css' %}?v=20261127-simple01">
+<link rel="stylesheet" href="{% static 'crossnest/css/observation-counts.css' %}?v=20261127-rotation-workload01">
+<link rel="stylesheet" href="{% static 'crossnest/css/crossnest_one_fixed_two_random.css' %}">
+<link rel="stylesheet" href="{% static 'crossnest/css/allocation.css' %}?v=20261127-01">
+<link rel="stylesheet" href="{% static 'crossnest/css/ui-consistency.css' %}?v=20261126-u01">
+<link rel="stylesheet" href="{% static 'crossnest/css/release-consistency.css' %}?v=20261127-01">
+<main class="cn12 software-page container-xxl" lang="en" id="crossnest-1x2">
+
+{% include "home/includes/crossnest_calculator_intro.html" %}
+
+  {% include "home/includes/Step1_2R.html" with engine="special12" %}
+
+  <div class="pairedStage stage-2 cn-design-layout">
+    <div class="stageLeft">{% include "home/includes/Step2Left_1F.html" with engine="special12" %}
+{% include "home/includes/Step3Left_2R.html" with engine="special12" %}</div>
+    <div class="stageRight cn-design-right">{% include "home/includes/RandomStructureSchematic.html" with engine="special12" %}</div>
+  </div>
+
+  {% include "home/includes/Step4LeftRight_1F.html" with engine="special12" %}
+
+{% include "home/includes/Step5LeftRight_2R.html" with engine="special12" %}
+  {% include "home/includes/Step6_2R.html" with engine="special12" %}
+  {% include "home/includes/Step7_2R.html" with engine="special12" %}
+  
+
+</main>
+<script src="{% static 'crossnest/js/stat-math.js' %}"></script>
+<script src="{% static 'crossnest/js/observation-counts.js' %}?v=20261127-rotation-workload01"></script>
+<script src="{% static 'crossnest/js/crossnest-power.js' %}?v=20261127-01"></script>
+<script src="{% static 'crossnest/js/simr-readable.js' %}?v=20261127-01"></script>
+<script src="{% static 'crossnest/js/crossnest-rotation.js' %}?v=20261127-rotation02"></script>
+<script src="{% static 'crossnest/js/crossnest-rotation-r.js' %}?v=20261127-readable01"></script>
+<script src="{% static 'crossnest/js/crossnest-native-simple-r.js' %}?v=20261127-native-progress25"></script>
+<script src="{% static 'crossnest/js/crossnest-native-full-r.js' %}?v=20261127-native-full01"></script>
+<script src="{% static 'crossnest/js/allocation.js' %}?v=20261127-01"></script>
+<script src="{% static 'crossnest/js/crossnest_one_fixed_two_random.js' %}?v=20261129-step6-02"></script>
+<script src="{% static 'crossnest/js/simr-options-ui.js' %}?v=20261129-layout03"></script>
+<script src="{% static 'crossnest/js/simr-script-mode.js' %}?v=20261127-simple01"></script>
+<script src="{% static 'crossnest/js/r-code-highlight.js' %}?v=20261129-step7b"></script>
+<script src="{% static 'crossnest/js/ui-consistency.js' %}?v=20261126-u01"></script>
+<script src="{% static 'crossnest/js/df-mode.js' %}?v=20261127-01"></script>
+<script src="{% static 'crossnest/js/df-inspector-other.js' %}?v=20261127-01"></script>
+<link rel="stylesheet" href="{% static 'crossnest/css/crossnest-parallel.css' %}?v=20261129-01">
+<script src="{% static 'crossnest/js/crossnest-parallel-r.js' %}?v=20261129-01"></script>
+<script src="{% static 'crossnest/js/crossnest-parallel-ui.js' %}?v=20261129-01"></script>
+<link rel="stylesheet" href="{% static 'crossnest/css/step6-tables-unified.css' %}?v=20261129-tables01">
+<script src="{% static 'crossnest/js/step6-tables-unified.js' %}?v=20261129-tables01"></script>
+<link rel="stylesheet" href="{% static 'crossnest/css/step7-unified.css' %}?v=20261129-step7b">
+<script src="{% static 'crossnest/js/step7-unified.js' %}?v=20261129-step7b"></script>
+{% endblock %}

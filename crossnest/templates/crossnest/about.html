@@ -1,0 +1,53 @@
+{% extends "crossnest/base.html" %}
+{% block title %}About CrossNest · Design &amp; Power Planning{% endblock %}
+{% block content2 %}
+<main class="cn-about-page" id="main-content">
+  <section class="cn-about-hero">
+    <div class="cn-kicker">Why CROSSNEST?</div>
+    <h1>About CrossNest</h1>
+    <p>CrossNest helps researchers plan statistical power for experiments with crossed and nested random factors. It makes complex mixed-model designs easier to describe, compare, and validate.</p>
+  </section>
+
+  <div class="cn-about-grid">
+    <section class="cn-about-card" id="why-crossnest">
+      <div class="cn-kicker">Motivation</div>
+      <h2>Design first, calculations second</h2>
+      <p>CrossNest grew out of teaching linear mixed models. Researchers can specify their factors, sampling structure, and expected population parameters before considering the statistical power of an interaction.</p>
+    </section>
+
+    <section class="cn-about-card" id="status">
+      <div class="cn-kicker">Development status</div>
+      <h2>Development version</h2>
+      <p><strong>v0.1 · 29 November 2026.</strong> Analytical power estimates have been compared with PANGEA for most supported designs. For more accurate assessments of power, convergence, and singular fits, users are encouraged to validate their final models using the exported Monte Carlo R scripts. Comprehensive validation is ongoing.</p>
+    </section>
+
+    <section class="cn-about-card" id="research-foundation">
+      <div class="cn-kicker">Research foundation</div>
+      <h2>Methodological background</h2>
+      <p>CrossNest is inspired by <a href="https://doi.org/10.1146/annurev-psych-122414-033702" target="_blank" rel="noopener noreferrer">Judd, Westfall, and Kenny (2017)</a> and <a href="https://github.com/jake-westfall/pangea" target="_blank" rel="noopener noreferrer">Westfall’s PANGEA</a>. Its analytical approach is similar in spirit to PANGEA; detailed technical documentation is under development.</p>
+    </section>
+
+    <section class="cn-about-card" id="developer">
+      <div class="cn-kicker">Developer and contact</div>
+      <h2>Credits and bug reports</h2>
+      <p>Developed by <a href="{{ crossnest_author_url }}" target="_blank" rel="noopener noreferrer"><strong>Sunthud Pornprasertmanit</strong></a>, Faculty of Psychology, Chulalongkorn University, with AI assistance in prototyping and coding.</p>
+      <p>Found a bug or inconsistent result? <a href="mailto:sunthud.p@chula.ac.th?subject=CrossNest%20bug%20or%20inconsistency">Email the developer</a> with your design summary (from Section 6) and, if possible, the exported R script.</p>
+    </section>
+
+
+    <section class="cn-about-card" id="links">
+      <div class="cn-kicker">Project resources</div>
+      <h2>CrossNest links</h2>
+      <div class="cn-link-slot"><strong>Source code</strong>{% if crossnest_source_url %}<a href="{{ crossnest_source_url }}" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>{% else %}<span class="cn-link-placeholder">Link to be added</span>{% endif %}</div>
+      <div class="cn-link-slot"><strong>Website</strong>{% if crossnest_website_url %}<a href="{{ crossnest_website_url }}" target="_blank" rel="noopener noreferrer">Public website ↗</a>{% else %}<span class="cn-link-placeholder">Link to be added</span>{% endif %}</div>
+    </section>
+
+    <section class="cn-about-card" id="version-history">
+      <div class="cn-kicker">Version history</div>
+      <h2>Releases</h2>
+      <div class="cn-history-item"><strong>v0.1</strong> <time datetime="2026-11-29">29 November 2026</time><p>First development release.</p></div>
+    </section>
+  </div>
+  <p class="cn-about-return"><a href="{% url 'crossnest:landing' %}">← Return to the design selector</a></p>
+</main>
+{% endblock %}

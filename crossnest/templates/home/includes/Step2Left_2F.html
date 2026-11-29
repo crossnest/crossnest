@@ -1,0 +1,24 @@
+{# Two binary fixed factors. Same visual grid and order for the generic and 2F–1R engines. #}
+<section class="panel cn-step2 cn-step2-2f" aria-labelledby="cn-step2-title">
+ <div class="cn-step2-heading"><h2 id="cn-step2-title"><span class="cn-step2-number">2</span> At what level does each fixed predictor vary?</h2><span class="cn-step2-tag" {% if engine == 'generic' %}id="validCount"{% endif %}>{% if random_count == 1 %}2{% elif random_count == 2 %}4{% else %}8{% endif %} options per predictor</span></div>
+ <p class="cn-step2-help">Nested (N) means constant within a random unit; crossed (C) means a predictor can vary within that unit. Only compatible allocations can be selected.</p>
+ {% if engine == 'special21' %}
+ <div class="cn-step2-cards fixedGrid" id="cnFixedCards">
+ {% for f in 'AB' %}
+  <div class="cn-step2-card fixedCard" data-factor="{{ f }}">
+   <div class="cn-step2-card-title"><span class="cn-step2-letter">{{ f }}</span> Fixed predictor {{ f }}</div>
+   <div class="cn-step2-fields">
+    <div class="cn-step2-field"><label for="fixedName{{ f }}">Predictor name</label><input type="text" id="fixedName{{ f }}" value="{% if f == 'A' %}Priming{% else %}Participant group{% endif %}" maxlength="80"></div>
+    <div class="cn-step2-field"><label for="{{ f|lower }}MinusName">− level</label><input type="text" id="{{ f|lower }}MinusName" value="{{ f }}−" maxlength="60"></div>
+    <div class="cn-step2-field"><label for="{{ f|lower }}PlusName">+ level</label><input type="text" id="{{ f|lower }}PlusName" value="{{ f }}+" maxlength="60"></div>
+   </div>
+   <div class="cn-step2-allocation"><label for="level{{ f }}">Level / N–C allocation</label><select id="level{{ f }}"><option value="C">Measurement-level (C)</option><option value="N"{% if f == 'B' %} selected{% endif %}>Participants-level (N)</option></select></div>
+   <div class="cn-step2-chips miniCodes"><span id="code{{ f }}" class="nc">P: {% if f == 'A' %}C{% else %}N{% endif %}</span></div>
+  </div>
+ {% endfor %}
+ </div>
+ <p class="cn-step2-detail" id="levelDesc"></p>
+ {% else %}
+ <div id="fixedCards" class="cn-step2-cards factorCards"></div>
+ {% endif %}
+</section>

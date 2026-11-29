@@ -1,0 +1,11 @@
+{# One shared Step 3 panel for all calculators with 3 random factor(s). #}
+<section class="panel cn-operation-panel cn-step3 cn-step3-3r" id="cnStep3" aria-labelledby="cn-step3-title">
+ <div class="cn-step3-heading"><h2 id="cn-step3-title"><span class="cn-step3-number">3</span> Rotations &amp; repetitions</h2><span class="cn-step3-tag">Design operation</span></div>
+ <p class="cn-step3-help">Select a complete design, independent repetitions, or rotational treatment assignment across compatible random-factor combinations. Rotation is not presentation-order counterbalancing.</p>
+ {% include "home/includes/crossnest_allocation.html" with random_count=3 %}
+ {% if engine == 'special33' %}
+ <div id="balanceWarning" class="warnline" hidden role="status"></div>
+ <button type="button" class="tab" id="setMeasurement" hidden>Set A, B and C to measurement level</button>
+ <div id="allocationChange" class="warnline" hidden role="status"></div>
+ {% endif %}
+</section>

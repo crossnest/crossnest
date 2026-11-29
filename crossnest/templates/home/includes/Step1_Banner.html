@@ -1,0 +1,6 @@
+{# The visible Step 1 banner is common to all nine calculators. Engine-specific hint nodes remain hidden for legacy handlers. #}
+<p class="cn-step1-hint cn-step1-shared-banner" id="cnStep1SharedBanner" aria-live="polite">
+  {% if random_count == 1 %}All observations belong to a random P unit. Each fixed predictor can vary within P (crossed, C) or be assigned between P units (nested, N).
+  {% elif random_count == 2 %}Participants and Targets are crossed. The same sampled units may be combined, subject to fixed-factor allocation.
+  {% else %}Every P, Q, and R combination is observed.{% endif %}
+</p>

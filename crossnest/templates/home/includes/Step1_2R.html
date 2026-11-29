@@ -1,0 +1,15 @@
+{# Two random factors. All pages share EXACTLY the same visible DOM. #}
+<section class="panel cn-step1 cn-step1-2r" aria-labelledby="cn-step1-title">
+  <div class="cn-step1-heading"><h2 id="cn-step1-title"><span class="cn-step1-number">1</span> How are the two random factors related?</h2><span class="cn-step1-tag">Start here</span></div>
+  <div class="cn-step1-choices" id="{% if engine == 'special12' %}familyOptions{% else %}structureOptions{% endif %}" role="radiogroup" aria-label="Random-factor structure">
+    <label class="cn-step1-choice"><input type="radio" name="{% if engine == 'special12' %}family{% else %}structure{% endif %}" value="{% if engine == 'special12' %}crossed{% else %}PQ{% endif %}" checked><strong>Fully crossed</strong><span class="cn-step1-code">P × Q</span><small>Each P unit is crossed with each Q unit.</small></label>
+    <label class="cn-step1-choice"><input type="radio" name="{% if engine == 'special12' %}family{% else %}structure{% endif %}" value="{% if engine == 'special12' %}pinq{% else %}P:Q{% endif %}"><strong>P nested in Q</strong><span class="cn-step1-code">P : Q</span><small>Distinct P units inside each Q unit.</small></label>
+    <label class="cn-step1-choice"><input type="radio" name="{% if engine == 'special12' %}family{% else %}structure{% endif %}" value="{% if engine == 'special12' %}qinp{% else %}Q:P{% endif %}"><strong>Q nested in P</strong><span class="cn-step1-code">Q : P</span><small>Distinct Q units inside each P unit.</small></label>
+  </div>
+  <div class="cn-step1-names">
+    <div class="cn-step1-name-field"><label class="fieldLabel" for="nameP">Random factor P</label><div class="nameitem"><span class="factorletter">P</span><input type="text" id="nameP" value="Participants" maxlength="80" autocomplete="off"></div></div>
+    <div class="cn-step1-name-field"><label class="fieldLabel" for="nameQ">Random factor Q</label><div class="nameitem"><span class="factorletter">Q</span><input type="text" id="nameQ" value="Targets" maxlength="80" autocomplete="off"></div></div>
+  </div>
+  <p class="cn-step1-legacy-message" id="{% if engine == 'special12' %}familyHint{% else %}structureDescription{% endif %}" hidden>Each P unit is crossed with each Q unit.</p>
+  {% include "home/includes/Step1_Banner.html" with random_count=2 %}
+</section>

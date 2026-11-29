@@ -1,0 +1,41 @@
+<div class="cn-allocation" id="cnAllocationControl" aria-label="Rotations &amp; repetitions">
+  <div class="cn-allocation-heading">
+    <h3>Rotations &amp; repetitions</h3><span class="cn-allocation-tag">Design operation</span>
+  </div>
+  <div class="cn-allocation-grid" id="cnAllocationModes" role="radiogroup" aria-label="Rotations &amp; repetitions mode">
+    <label class="cn-alloc-choice"><input type="radio" name="operation" value="complete" checked><span><strong>Complete balanced design</strong><small class="cn-alloc-code">Complete</small><small>One balanced set of eligible random units</small></span></label>
+    <label class="cn-alloc-choice"><input type="radio" name="operation" value="replicate"><span><strong>Independent repetitions</strong><small class="cn-alloc-code">R( )</small><small>Separate random-unit samples in each block</small></span></label>
+    {% if random_count != 1 %}<label class="cn-alloc-choice"><input type="radio" name="operation" value="cb"><span><strong>Rotation design</strong><small class="cn-alloc-code">Rotation( )</small><small>{% if random_count == 1 %}Distribute conditions across crossed random-unit combinations{% else %}Distribute conditions across compatible random-unit combinations{% endif %}</small></span></label>
+    <label class="cn-alloc-choice"><input type="radio" name="operation" value="replicate-cb"><span><strong>Rotations + repetitions</strong><small class="cn-alloc-code">R(Rotation( ))</small><small>Independent samples with the rotated assignment</small></span></label>{% endif %}
+  </div>
+  <div class="cn-allocation-extra">
+    <div class="cn-allocation-control" id="cnAllocationRepBox" hidden>
+      <label for="replicationCount">Independent blocks, b</label>
+      <input id="replicationCount" type="number" min="2" max="{% if engine == 'special33' %}25{% else %}1000{% endif %}" step="1" value="3">
+      <small>New random units in every block, not repeated measurements of the same units.</small>
+    </div>
+    <div class="cn-allocation-control" id="cnAllocationSchemeBox" hidden>
+      <label for="balanceScheme">Rotation assignment</label>
+      <select id="balanceScheme"></select>
+      <small id="balanceSchemeHelp">Rotation uses observed treatment incidence; analytical z power is exploratory when finite-sample df are unavailable.</small>
+    </div>
+    {% if random_count != 1 %}{% if engine == 'special33' %}
+    <div class="cn-allocation-control" id="cn33RotationFactorsBox" hidden>
+      <label for="cn33RotationFactors">Fixed predictor(s) to rotate jointly</label>
+      <select id="cn33RotationFactors"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="AB">A × B</option><option value="AC">A × C</option><option value="BC">B × C</option><option value="ABC">A × B × C</option></select>
+      <small id="cn33RotationFactorHelp">Only compatible predictors can be rotated.</small>
+    </div>{% else %}<div class="cn-allocation-control" id="cnRotationFactorsBox" hidden>
+      <label for="cnRotationFactors">Fixed predictor(s) to rotate jointly</label>
+      <select id="cnRotationFactors"></select>
+      <small id="cnRotationFactorHelp">Only predictors with a compatible N/C allocation are offered.</small>
+    </div>{% endif %}{% endif %}
+  </div>
+  <p class="cn-allocation-note" id="cnAllocationNote" role="status">All eligible random-unit combinations are included.</p>
+  {% if engine == 'special33' %}
+  <div class="cn33RotationExplanation" id="cn33RotationExplanation" hidden>
+    <strong>Rotation design: observed incidence</strong>
+    <p id="cn33RotationSummary">Select rotation axes and fixed predictors to examine their eligibility.</p>
+    <p>The schematic, analytical variance, and R export use the same Walsh sign-product rotation.</p>
+  </div>
+  {% endif %}
+</div>

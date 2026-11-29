@@ -1,0 +1,23 @@
+{# Three binary fixed factors, shared factor-card shell. #}
+<section class="panel cn-step2 cn-step2-3f" aria-labelledby="cn-step2-title">
+ <div class="cn-step2-heading"><h2 id="cn-step2-title"><span class="cn-step2-number">2</span> At what level does each fixed predictor vary?</h2><span class="cn-step2-tag" id="validCount">{% if random_count == 1 %}2{% elif random_count == 2 %}4{% else %}8{% endif %} options per predictor</span></div>
+ <p class="cn-step2-help">Nested (N) means constant within a random unit; crossed (C) means a predictor can vary within that unit. Only compatible allocations can be selected.</p>
+ {% if engine == 'special33' %}
+ <div class="cn-step2-cards factorGrid" id="fixedFactors">
+ {% for f in 'ABC' %}
+  <div class="cn-step2-card fixedCard" data-factor="{{ f }}">
+   <div class="cn-step2-card-title"><span class="cn-step2-letter">{{ f }}</span> Fixed predictor {{ f }}</div>
+   <div class="cn-step2-fields cn33FactorFields">
+    <div class="cn-step2-field"><label for="fixedName{{ f }}">Predictor name</label><input type="text" id="fixedName{{ f }}" value="{% if f == 'A' %}Priming{% elif f == 'B' %}Face race{% else %}Word valence{% endif %}" maxlength="35"></div>
+    <div class="cn-step2-field"><label for="fixedMinus{{ f }}">− level</label><input type="text" id="fixedMinus{{ f }}" value="{{ f }}−" maxlength="35"></div>
+    <div class="cn-step2-field"><label for="fixedPlus{{ f }}">+ level</label><input type="text" id="fixedPlus{{ f }}" value="{{ f }}+" maxlength="35"></div>
+   </div>
+   <div class="cn-step2-allocation"><label for="fixedAlloc{{ f }}">Level / N–C allocation</label><select id="fixedAlloc{{ f }}" class="allocSelect"></select></div>
+   <div class="cn-step2-chips miniCodes" id="codeChips{{ f }}"></div><div class="cn-step2-detail allocHint" id="fixedHint{{ f }}"></div>
+  </div>
+ {% endfor %}
+ </div>
+ {% else %}
+ <div id="fixedCards" class="cn-step2-cards factorCards"></div>
+ {% endif %}
+</section>

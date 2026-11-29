@@ -1,0 +1,48 @@
+{% extends "crossnest/base.html" %}
+{% load static %}
+{% block content2 %}
+<link rel="stylesheet" href="{% static 'crossnest/css/landing.css' %}?v=20261129-sixstep-02">
+<main class="cnpl" id="crossnest" data-link-11="{{ calc_1f_1r_url|default:'' }}" data-link-12="{{ calc_1f_2r_url|default:'' }}" data-link-13="{{ calc_1f_3r_url|default:'' }}" data-link-21="{{ calc_2f_1r_url|default:'' }}" data-link-22="{{ calc_2f_2r_url|default:'' }}" data-link-23="{{ calc_2f_3r_url|default:'' }}" data-link-31="{{ calc_3f_1r_url|default:'' }}" data-link-32="{{ calc_3f_2r_url|default:'' }}" data-link-33="{{ calc_3f_3r_url|default:'' }}" lang="en">
+  <section class="hero" aria-labelledby="cn-hero-title">
+    <div class="intro">
+      <div class="caps">Experimental Design &amp; Power Planning</div>
+      <h1 id="cn-hero-title">Plan the design.<br><em>Then plan the power.</em></h1>
+      <p class="introLead">An approachable workspace for balanced experiments with <strong>1–3 binary fixed factors</strong> and <strong>1–3 random factors</strong>. Describe how participants, stimuli, raters, and other units are sampled—then explore a design-specific power calculator.</p>
+      <div class="heroTags"><span>Nested and crossed structures</span><span>Replicated designs</span><span>Rotational designs</span></div>
+    </div>
+    <div class="setup" aria-label="Choose your factor counts">
+      <div class="setupHead"><h2>Choose your study design</h2><span class="pill">Start here</span></div>
+      <div class="factorLine">
+        <div class="lineLabel">Fixed factors <small>Two-level, balanced predictors</small></div>
+        <div class="choiceGroup" role="group" aria-label="Number of fixed factors">
+          <button class="numChoice" type="button" data-kind="fixed" data-count="1" aria-pressed="false">1<span>factor</span></button>
+          <button class="numChoice" type="button" data-kind="fixed" data-count="2" aria-pressed="true">2<span>factors</span></button>
+          <button class="numChoice" type="button" data-kind="fixed" data-count="3" aria-pressed="false">3<span>factors</span></button>
+        </div>
+      </div>
+      <div class="factorLine">
+        <div class="lineLabel">Random factors <small>Participants, stimuli, or other grouping factors</small></div>
+        <div class="choiceGroup" role="group" aria-label="Number of random factors">
+          <button class="numChoice" type="button" data-kind="random" data-count="1" aria-pressed="false">1<span>factor</span></button>
+          <button class="numChoice" type="button" data-kind="random" data-count="2" aria-pressed="true">2<span>factors</span></button>
+          <button class="numChoice" type="button" data-kind="random" data-count="3" aria-pressed="false">3<span>factors</span></button>
+        </div>
+      </div>
+      <div class="selectionSummary"><div><small>Current selection</small><strong id="cn-selection">2 fixed × 2 random</strong></div><span class="pill" id="cn-condition-count">4 condition cells</span></div>
+      <div class="goRow"><a class="primary" id="cn-open" href="" hidden>Open calculator <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="cn-how-heading">
+    <div class="sectionHeader"><div><div class="caps">A design-first approach</div><h2 id="cn-how-heading">From research question to power planning</h2></div></div>
+    <div class="methodGrid">
+      <div class="methodCard"><div class="methodNumber">1</div><h3>Identify your factors</h3><p>Choose the number of two-level fixed predictors and random sampling factors (participants, stimuli, clusters, or other units).</p></div>
+      <div class="methodCard"><div class="methodNumber">2</div><h3>Map the sampling structure</h3><p>Name each random factor and define nested, crossed, replicated, or <strong>rotational</strong> condition assignments.</p></div>
+      <div class="methodCard"><div class="methodNumber">3</div><h3>Specify assumed population parameters</h3><p>Enter plausible cell means, random-effect variances and covariances, and residual variance. These values are assumptions, not known population quantities.</p></div>
+      <div class="methodCard"><div class="methodNumber">4</div><h3>Obtain analytic power</h3><p>Explore estimated power, sample sizes, and design combinations. Adjust the design to identify a feasible, efficient plan.</p></div>
+      <div class="methodCard"><div class="methodNumber">5</div><h3>Validate with Monte Carlo simulation</h3><p>Export the R script and evaluate fitted-model power, convergence, and singularity before relying on your final design.</p></div>
+      <div class="methodCard"><div class="methodNumber">6</div><h3>Conduct sensitivity analyses</h3><p>Vary the assumed cell means and variance–covariance parameters across plausible scenarios to see how sensitive the planned power is to those choices.</p></div>
+    </div>
+  </section>
+</main>
+<script src="{% static 'crossnest/js/landing.js' %}?v=20261126-26"></script>
+{% endblock %}

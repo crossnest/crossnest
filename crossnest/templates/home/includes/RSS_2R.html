@@ -1,0 +1,20 @@
+{# Same R-count = same visible shell, labels, notes, and legends. #}
+<section class="panel cn-schematic cn-rss" data-rss-r="2" aria-label="Random-structure schematic">
+ <div class="cn-schematic-heading"><h2>Random-structure schematic</h2><span class="cn-schematic-tag" {% if engine == 'special12' %}id="schematicBadge"{% elif engine == 'special33' %}id="schematicChip"{% endif %}>Illustrative</span></div>
+ {% if engine == 'special12' %}
+ <div class="cn-schematic-code" id="designCode">CC | P × Q</div>
+  <div class="cn-schematic-tabs tabset schematicModeTabs" role="tablist" aria-label="Fixed predictor overlay"><button type="button" class="tab active" data-overlay="none" aria-selected="true">No fixed predictor</button><button type="button" class="tab" data-overlay="A" aria-selected="false">A · Priming</button></div>
+  <p class="cn-rss-legacy" id="schematicExplanation" hidden></p>
+  <div class="cn-schematic-canvas randomSchematic" id="schematic"></div>
+  <div class="cn-rss-legacy" id="schematicLegend" hidden></div>
+  <p class="cn-rss-legacy" id="schemaNote" hidden></p>
+ {% else %}
+ <div class="cn-schematic-code" id="designCode"></div>
+  <div class="cn-schematic-tabs tabs" id="schematicTabs" role="tablist" aria-label="Fixed predictor overlay"></div>
+  <p class="cn-rss-legacy" id="schematicNote" hidden></p>
+  <div class="cn-schematic-canvas schemCols" id="schematicPanels"></div>
+  <div class="cn-rss-legacy" id="schematicLegend" hidden></div>
+ {% endif %}
+ <p class="cn-rss-description" data-rss-note aria-live="polite">Illustrative random units; not the planned sample sizes. Select a fixed predictor to see its allocation.</p>
+ <div class="cn-rss-visible-legend" data-rss-legend aria-label="Schematic color legend"><span><i class="cn-rss-swatch observed"></i>Observed</span><span><i class="cn-rss-swatch absent"></i>Not observed</span></div>
+</section>

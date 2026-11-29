@@ -1,0 +1,2 @@
+{# All design pages delegate their schematic to a random-factor-specific shared component. #}
+{% if random_count == 1 %}{% include "home/includes/RSS_1R.html" %}{% elif random_count == 2 %}{% include "home/includes/RSS_2R.html" %}{% else %}{% include "home/includes/RSS_3R.html" %}{% endif %}

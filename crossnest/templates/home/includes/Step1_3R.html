@@ -1,0 +1,18 @@
+{# Three random factors. Identical presentation and choices across all three fixed-factor counts. #}
+<section class="panel cn-step1 cn-step1-3r" aria-labelledby="cn-step1-title">
+  <div class="cn-step1-heading"><h2 id="cn-step1-title"><span class="cn-step1-number">1</span> How are the three random factors related?</h2><span class="cn-step1-tag">Start here</span></div>
+  <div class="cn-step1-choices" id="{% if engine == 'special33' %}structChoices{% else %}structureOptions{% endif %}" role="radiogroup" aria-label="Random-factor structure">
+    <label class="cn-step1-choice"><input type="radio" name="{% if engine == 'special33' %}family{% else %}structure{% endif %}" value="D1" checked><strong>Fully crossed</strong><span class="cn-step1-code">P × Q × R</span><small>Every P, Q, and R combination is observed.</small></label>
+    <label class="cn-step1-choice"><input type="radio" name="{% if engine == 'special33' %}family{% else %}structure{% endif %}" value="D2"><strong>One nested pair</strong><span class="cn-step1-code">(P : Q) × R</span><small>P nested in Q; R crossed with both.</small></label>
+    <label class="cn-step1-choice"><input type="radio" name="{% if engine == 'special33' %}family{% else %}structure{% endif %}" value="D3"><strong>Crossed within R</strong><span class="cn-step1-code">(P × Q) : R</span><small>Different P and Q samples within each R.</small></label>
+    <label class="cn-step1-choice"><input type="radio" name="{% if engine == 'special33' %}family{% else %}structure{% endif %}" value="D4"><strong>R within each pair</strong><span class="cn-step1-code">R : (P × Q)</span><small>R nested in each P–Q combination.</small></label>
+    <label class="cn-step1-choice"><input type="radio" name="{% if engine == 'special33' %}family{% else %}structure{% endif %}" value="D5"><strong>Fully nested</strong><span class="cn-step1-code">P : (Q : R)</span><small>P within Q, which is within R.</small></label>
+  </div>
+  <div class="cn-step1-names">
+    <div class="cn-step1-name-field"><label class="fieldLabel" for="{% if engine == 'special33' %}rNameP{% else %}nameP{% endif %}">Random factor P</label><div class="nameitem"><span class="factorletter">P</span><input type="text" id="{% if engine == 'special33' %}rNameP{% else %}nameP{% endif %}" value="Participants" maxlength="80" autocomplete="off"></div></div>
+    <div class="cn-step1-name-field"><label class="fieldLabel" for="{% if engine == 'special33' %}rNameQ{% else %}nameQ{% endif %}">Random factor Q</label><div class="nameitem"><span class="factorletter">Q</span><input type="text" id="{% if engine == 'special33' %}rNameQ{% else %}nameQ{% endif %}" value="{% if engine == 'special33' %}Adjectives{% else %}Faces{% endif %}" maxlength="80" autocomplete="off"></div></div>
+    <div class="cn-step1-name-field"><label class="fieldLabel" for="{% if engine == 'special33' %}rNameR{% else %}nameR{% endif %}">Random factor R</label><div class="nameitem"><span class="factorletter">R</span><input type="text" id="{% if engine == 'special33' %}rNameR{% else %}nameR{% endif %}" value="{% if engine == 'special33' %}Faces{% else %}Adjectives{% endif %}" maxlength="80" autocomplete="off"></div></div>
+  </div>
+  <p class="cn-step1-legacy-message" id="{% if engine == 'special33' %}structureHint{% else %}structureDescription{% endif %}" hidden>Every P, Q, and R combination is observed.</p>
+  {% include "home/includes/Step1_Banner.html" with random_count=3 %}
+</section>

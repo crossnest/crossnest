@@ -1,0 +1,12 @@
+{# One random factor. Same visible markup for 1F, 2F, and 3F. #}
+<section class="panel cn-step1 cn-step1-1r" aria-labelledby="cn-step1-title">
+  <div class="cn-step1-heading"><h2 id="cn-step1-title"><span class="cn-step1-number">1</span> What is the random sampling factor?</h2><span class="cn-step1-tag">Start here</span></div>
+  <div class="cn-step1-names"{% if engine == "generic" %} id="randomNames"{% endif %}>
+    <div class="cn-step1-name-field">
+      <label class="fieldLabel" for="{% if engine == 'special21' %}randomName{% else %}nameP{% endif %}">Random factor P</label>
+      <div class="nameitem"><span class="factorletter">P</span><input type="text" id="{% if engine == 'special21' %}randomName{% else %}nameP{% endif %}" value="Participants" maxlength="80" autocomplete="off"></div>
+    </div>
+  </div>
+  {% if engine == "generic" %}<div id="structureOptions" class="cn-step1-hidden-structure" hidden></div><p id="structureDescription" class="cn-step1-hidden-structure" hidden></p>{% endif %}
+  {% include "home/includes/Step1_Banner.html" with random_count=1 %}
+</section>

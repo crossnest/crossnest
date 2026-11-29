@@ -1,0 +1,21 @@
+{# One binary fixed factor: shared step shell and shared presentation. #}
+<section class="panel cn-step2 cn-step2-1f" aria-labelledby="cn-step2-title">
+ <div class="cn-step2-heading"><h2 id="cn-step2-title"><span class="cn-step2-number">2</span> At what level does each fixed predictor vary?</h2><span class="cn-step2-tag" {% if engine == 'special12' %}id="validChip"{% else %}id="validCount"{% endif %}>{% if random_count == 1 %}2{% elif random_count == 2 %}4{% else %}8{% endif %} options per predictor</span></div>
+ <p class="cn-step2-help">Nested (N) means constant within a random unit; crossed (C) means a predictor can vary within that unit. Only compatible allocations can be selected.</p>
+ {% if engine == 'special12' %}
+ <div class="cn-step2-cards" id="cnFixedCards">
+  <div class="cn-step2-card fixedCard" data-factor="A">
+   <div class="cn-step2-card-title"><span class="cn-step2-letter">A</span> Fixed predictor A</div>
+   <div class="cn-step2-fields">
+    <div class="cn-step2-field"><label for="fixedName">Predictor name</label><input id="fixedName" type="text" maxlength="38" value="Priming"></div>
+    <div class="cn-step2-field"><label for="fixedMinusName">− level</label><input id="fixedMinusName" type="text" maxlength="50" value="A−"></div>
+    <div class="cn-step2-field"><label for="fixedPlusName">+ level</label><input id="fixedPlusName" type="text" maxlength="50" value="A+"></div>
+   </div>
+   <div class="cn-step2-allocation"><label for="allocation">Level / N–C allocation</label><select id="allocation"></select></div>
+   <div class="cn-step2-chips miniCodes" id="allocationChips"></div><div class="cn-step2-detail allocHint" id="allocationHint"></div>
+  </div>
+ </div>
+ {% else %}
+ <div id="fixedCards" class="cn-step2-cards factorCards"></div>
+ {% endif %}
+</section>

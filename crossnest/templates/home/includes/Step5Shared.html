@@ -1,0 +1,90 @@
+{# One canonical Step 5 layout. The only branches preserve pre-existing engine IDs and inputs. #}
+<div class="cn-step5 cn-step5-{{ step5_random_count }}R cn-step5-{{ engine }}" id="cnStep5" data-cn-step="5" data-random-factors="{{ step5_random_count }}" data-engine="{{ engine }}">
+  <div class="cn-step5-left stageLeft">
+    <section class="panel cn-step5-panel" aria-labelledby="cnStep5Heading">
+      <div class="cn-step5-header">
+        <h2 id="cnStep5Heading"><span class="cn-step5-number">5</span>Random-effect specification</h2>
+        <div class="cn-step5-tabs" role="tablist" aria-label="Random effect specification">
+          {% if engine == 'special33' %}
+          <button class="tab active cn-step5-tab" type="button" id="randTabVar" data-cn-step5-tab="variance" role="tab" aria-selected="true">Variances</button>
+          <button class="tab cn-step5-tab" type="button" id="randTabCor" data-cn-step5-tab="correlation" role="tab" aria-selected="false">Correlations</button>
+          {% elif engine == 'generic' %}
+          <button class="tab active cn-step5-tab" type="button" data-randomtab="variance" data-cn-step5-tab="variance" role="tab" aria-selected="true">Variances</button>
+          <button class="tab cn-step5-tab" type="button" data-randomtab="correlation" data-cn-step5-tab="correlation" role="tab" aria-selected="false">Correlations</button>
+          {% else %}
+          <button class="tab active cn-step5-tab" type="button" data-param-tab="variance" data-cn-step5-tab="variance" role="tab" aria-selected="true">Variances</button>
+          <button class="tab cn-step5-tab" type="button" data-param-tab="correlation" data-cn-step5-tab="correlation" role="tab" aria-selected="false">Correlations</button>
+          {% endif %}
+        </div>
+      </div>
+      <p class="cn-step5-help">Specify random-effect variances and correlations by source. Inapplicable slopes are dimmed but retain their editable values when the design changes.</p>
+      {% if engine == 'generic' %}
+        <div id="randomVariances" class="randomGroups cn-step5-sources"></div>
+        <div id="randomCorrelations" class="cn-step5-correlations" hidden>
+          <div class="corTools"><label for="corSource">Random-effect source</label><select id="corSource"></select></div>
+          <div id="correlationMatrix" class="matrixWrap"></div>
+          <p class="small" id="corNote">Correlations range from −1 to +1; the covariance matrix must be positive semidefinite.</p>
+        </div>
+      {% elif engine == 'special21' %}
+        <div id="variancePanel" class="cn-step5-sources"><details class="cn-source-group" open><summary>P. Participants · 1 source</summary><div id="varianceRows"></div></details></div>
+        <div id="correlationPanel" class="cn-step5-correlations" hidden><p class="small">Correlations range from −1 to +1; the covariance matrix must be positive semidefinite.</p><div id="corrRows"></div></div>
+      {% elif engine == 'special12' %}
+        <div id="variancePanel" class="cn-step5-sources"><div id="varianceRows"></div></div>
+        <div id="correlationPanel" class="cn-step5-correlations" hidden><p class="small">Correlations range from −1 to +1; the covariance matrix must be positive semidefinite.</p><div id="correlationRows"></div></div>
+      {% elif engine == 'special33' %}
+        <div id="varianceView" class="cn-step5-sources"><div class="rGroups" id="rGroups"></div></div>
+        <div id="correlationView" class="cn-step5-correlations" hidden>
+          <div class="covTools"><div><label for="corSource">Random-effect source</label><select id="corSource"></select></div><span class="chip">ρ from −1 to +1</span></div>
+          <div class="covTableScroll" id="corTableScroll"></div>
+          <p class="small">Correlations are converted to covariances using the specified variances. The full correlation matrix must be positive semidefinite.</p>
+        </div>
+      {% endif %}
+      <div class="cn-step5-residual">
+        <label for="residualVar">Residual variance, σ²(E)</label>
+        <input type="number" id="residualVar" min="0" step="any" value="{% if engine == 'special21' %}10000{% else %}400{% endif %}">
+      </div>
+    </section>
+  </div>
+  <div class="cn-step5-right stageRight">
+    <section class="panel cn-step5-panel" aria-labelledby="cnStep5StructureHeading">
+      <div class="cn-step5-header">
+        <h2 id="cnStep5StructureHeading">Selected random-factor structure</h2>
+        {% if engine == 'special12' %}<span class="chip cn-step5-code" id="familyBadge">Crossed</span>
+        {% elif engine == 'special21' %}<span class="chip cn-step5-code" id="modelCode">CN | P</span>
+        {% else %}<span class="chip cn-step5-code" id="familyChip"></span>{% endif %}
+      </div>
+      <div id="cnStep5UnifiedSummary" class="cn-step5-unified-summary" aria-label="Random-effect sources"></div>
+      <div class="cn-step5-structure-content cn-step5-engine-summary" hidden>
+        {% if engine == 'generic' %}
+          <div id="sourceSummary" class="summaryRows"></div>
+        {% elif engine == 'special21' %}
+          <div id="modelOverview"></div><p class="small cn-step5-summary-note" id="sampleNote"></p>
+        {% elif engine == 'special12' %}
+          <div class="cn-step5-formula" id="familyFormula">Participants × Targets</div>
+          <p class="small cn-step5-description" id="familyDescription"></p>
+          <div id="sourceOverview" class="cn-step5-source-summary"></div>
+          {# Retain the old programmatic output IDs without duplicating unrelated sample-size cards in Step 5. #}
+          <div class="cn-step5-hidden-metrics" hidden><span id="sourceCount"></span><span id="slopeCount"></span><span id="unitSummary"></span></div>
+        {% elif engine == 'special33' %}
+          <div class="cn-step5-formula" id="structureFormula">Participants × Adjectives × Faces</div>
+          <p class="small cn-step5-description" id="structureDescription"></p>
+          <div id="sourceSummary" class="termColumns cn-step5-source-summary" aria-label="Random-effect sources"></div>
+        {% endif %}
+      </div>
+      {% include "home/includes/crossnest_variance_chart.html" %}
+      {% if engine == 'generic' %}
+        <details class="cn-step5-advanced" id="advancedInfo"><summary>Advanced details · where do dimmed variances go?</summary><div id="aliasSummary" class="cn-step5-advanced-body small"></div></details>
+      {% elif engine == 'special21' %}
+        <details class="cn-step5-advanced"><summary>Advanced details · where do dimmed variances go?</summary><div class="cn-step5-advanced-body"><p class="small" id="aliasText"></p><p class="small">A slope assigned between grouping units may be absorbed into a condition-specific intercept; correlations also affect that conditional variance.</p></div></details>
+      {% elif engine == 'special12' %}
+        <details class="cn-step5-advanced" id="advanced"><summary>Advanced details · where do dimmed variances go?</summary><div class="cn-step5-advanced-body"><p class="small">When a predictor is constant within a grouping unit, its slope may not be separately identifiable from that unit's intercept. The conditional variance also depends on covariances.</p><div class="cn-step5-alias-table"><table class="aliases" id="aliasTable"></table></div></div></details>
+      {% elif engine == 'special33' %}
+        <details class="cn-step5-advanced" id="aliasAdvanced"><summary id="aliasHeading">Advanced details · where do dimmed variances go?</summary><div class="advancedInside cn-step5-advanced-body">
+          <p class="small">Dimmed coefficients are retained as hypothetical inputs. Depending on the design, they may contribute to condition-specific lower-order coefficients; correlations matter.</p>
+          <div class="aliasScroll"><table class="allocation"><thead><tr><th>Input parameter</th><th>Effective parameter / source</th><th>Reason</th></tr></thead><tbody id="aliasRows"></tbody></table></div>
+          <details class="mappingDetails"><summary>Show structural pooling across the five families</summary><p class="small">Structural pooling shows parameter correspondence; components are not necessarily numerically additive.</p><div id="structuralPooling"></div></details>
+        </div></details>
+      {% endif %}
+    </section>
+  </div>
+</div>

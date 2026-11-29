@@ -1,0 +1,134 @@
+{# One shared Step 6 presentation contract. Inputs/outputs remain engine-owned. #}
+<div id="cnStep6" class="cn-step6" data-cn-step6 data-random="{{ step6_random_count }}" data-fixed="{{ fixed_count }}" data-engine="{{ engine }}">
+{% if engine == "generic" %}
+  <div class="stage"><section class="panel"><div class="top"><h2><span class="num">6</span> Power-analysis and sample-size settings</h2></div><div class="planGrid"><div class="inputWrap"><label for="goal">Calculate</label><select id="goal"><option value="power">Statistical power</option><option value="units">Required random units</option><option value="trials">Required trials</option><option value="effect">Minimum detectable contrast</option></select></div><div class="inputWrap"><label for="planContrast">Target test</label><select id="planContrast"></select></div><div class="inputWrap"><label for="alpha">Significance level α</label><input id="alpha" type="number" value="0.05" min="0.00001" max="0.5" step="any"></div><div class="inputWrap"><label for="targetPower">Desired power</label><input id="targetPower" type="number" value="0.8" min="0.01" max="0.999" step="any"></div><div class="inputWrap"><label for="mult2">Pairwise divisor k₂</label><input id="mult2" type="number" value="2" min="1" max="100" step="1"></div><div class="inputWrap"><label for="mult4">Four-test divisor k₄</label><input id="mult4" type="number" value="4" min="1" max="100" step="1"></div></div><h3 style="margin:17px 0 8px">Proposed sample sizes</h3><div id="plannedCounts" class="planGrid"></div><div class="saveBar"><button type="button" id="solvePower" class="secondary">Calculate selected target</button><span class="tiny" id="solveOutput" role="status"></span></div><p class="tiny">Known-covariance contrast power is computed automatically. Choose a goal above, then select Calculate selected target to solve for P units, m trials, or the minimum detectable raw contrast; other settings are held fixed. Nested-unit counts refer to units per parent combination.</p><div class="saveBar"><button class="secondary" id="copySummary" type="button">Copy design summary</button><span class="tiny" id="saveStatus" role="status"></span></div><details class="optional saveBox"><summary>Load saved design · paste your earlier summary</summary><div class="optionalBody"><textarea id="loadText" placeholder="Paste the complete CrossNest design summary here" rows="7"></textarea><div class="saveBar"><button type="button" class="secondary" id="loadButton">Load design</button><span id="loadStatus" class="tiny" role="status"></span></div></div></details></section><div class="stageRight"><section class="panel"><div class="top"><h2>Planned contrast outputs</h2><span class="tag">Calculated</span></div><div class="summaryItem"><strong id="selectedTest">Selected target</strong><div class="tiny" id="selectedTestNote"></div></div>{% include "home/includes/crossnest_observation_workload.html" %}<div id="resultFilters" class="resultFilters"></div><div class="resultsWrap"><table class="results"><thead><tr><th>Contrast</th><th>Expected δ</th><th>SE</th><th>df</th><th>Power α</th><th id="colAlpha2">Power α/2</th><th id="colAlpha4">Power α/4</th></tr></thead><tbody id="resultsRows"></tbody></table></div><p class="tiny" id="resultFoot" style="margin-top:10px"></p></section></div></div>
+{% elif engine == "special21" %}
+<div class="pairedStage" id="stage-5">
+ <section class="panel stageLeft"><div class="sectiontop"><h2><span class="counter">6</span>Plan the analysis</h2><span class="chip active">Analytical prototype</span></div>
+ <div class="plannerGrid">
+ <div><label for="calcMode">Calculate</label><select id="calcMode"><option value="power">Statistical power</option><option value="units">Required random units</option><option value="trials">Required trials per cell</option><option value="effect">Minimum detectable contrast</option></select></div>
+ <div><label for="targetTest">Target contrast</label><select id="targetTest"></select></div>
+ <div><label for="unitCount" id="unitsLabel">Participants (P)</label><input id="unitCount" type="number" min="4" step="1" value="80"></div>
+ <div><label for="trialsCount">Trials per observed cell, m</label><input id="trialsCount" type="number" min="1" step="1" value="8"></div>
+ <div><label for="planB">Independent blocks, b</label><input id="planB" type="number" value="1" disabled></div>
+ <div><label for="alpha">Significance α</label><input id="alpha" type="number" step="any" min="0.0001" max="0.5" value="0.05"></div>
+ <div><label for="desired">Desired power</label><input id="desired" type="number" step="any" min="0.01" max=".99" value="0.8"></div>
+ <div><label for="targetRule">Target significance level</label><select id="targetRule"><option value="alpha">α</option><option value="alpha2">α / 2</option><option value="alpha4">α / 4</option></select></div>
+ <div><label for="divisor2">Multiplicity divisor k₂ (default 2)</label><input type="number" id="divisor2" min="1" step="1" value="2"></div>
+ <div><label for="divisor4">Multiplicity divisor k₄ (default 4)</label><input type="number" id="divisor4" min="1" step="1" value="4"></div>
+ </div><p class="small" id="sizeWarning" hidden></p><div class="twoActions"><button type="button" id="calculateBtn" class="formButton primary">Calculate power</button><button id="copySummary" class="formButton" type="button">Copy design summary</button><span id="copySummaryStatus" class="small" role="status"></span></div>
+ <div class="resultBox" id="solverMessage" hidden style="margin-top:12px"></div>
+ <details class="savedDesign"><summary>Load saved design <span class="savedDesignHint">Paste a previously copied CrossNest 2×1 summary</span></summary><p class="small">Restore the full design, random-effect variances and correlations, sample sizes, and simulation settings. No account or file is needed.</p><textarea id="savedText" placeholder="Paste your copied CrossNest design summary here..."></textarea><div class="twoActions"><button id="loadSummary" type="button" class="formButton">Load design</button><span id="loadStatus" class="small" role="status"></span></div></details>
+ </section>
+ <div class="stageRight"><section class="panel"><div class="sectiontop"><h2>Power for the seven contrasts</h2><span class="chip" id="resultsCode">CC | P</span></div>{% include "home/includes/crossnest_observation_workload.html" %}
+      <div class="resultBox" id="targetSummary"></div><p class="small" id="alphaPowers" style="margin-top:10px">Power at α, α/2, α/4</p><div class="warnline" id="powerIssues" hidden></div><div class="resultScroll"><table class="resultsTable"><thead><tr><th>Contrast</th><th>Effect</th><th>SE</th><th>df</th><th>Power α</th><th>Power α/2</th><th>Power α/4</th></tr></thead><tbody id="resultsRows"></tbody></table></div><p class="small">Select a contrast by clicking its row. These estimates use balanced random-unit aggregate tests and may differ from trial-level mixed-model tests. Independently validate before using them for recruitment planning.</p></section></div>
+</div>
+{% elif engine == "special12" %}
+<div class="pairedStage stage-5">
+    <div class="stageLeft"><section class="panel"><div class="sectiontop"><h2><span class="counter">6</span>Plan a power analysis</h2><span class="chip">Population variance</span></div>
+      <div class="configGrid"><div><label for="calcMode">Calculate</label><select id="calcMode"><option value="power">Statistical power</option><option value="p">Required P units</option><option value="q">Required Q units</option><option value="trials">Required trials</option><option value="effect">Minimum detectable difference</option></select></div><div><label for="alpha">Significance level α</label><input id="alpha" type="number" min="0.0001" max="0.5" step="0.001" value="0.05"></div><div><label for="targetPower">Desired power</label><input id="targetPower" type="number" min="0.05" max="0.999" step="0.01" value="0.8"></div><div><label for="alphaDivisor">Pairwise divisor k₂</label><input id="alphaDivisor" type="number" min="1" max="100" step="1" value="2"></div><div><label for="alphaDivisor4">Four-test divisor k₄</label><input id="alphaDivisor4" type="number" min="1" max="100" step="1" value="4"></div></div>
+      <div class="sizeGrid"><div><label for="nP" id="nPLabel">Participants (P)</label><input id="nP" type="number" min="2" step="1" value="40"></div><div><label for="nQ" id="nQLabel">Targets (Q)</label><input id="nQ" type="number" min="2" step="1" value="20"></div><div><label for="nTrials">Trials per observed cell (m)</label><input id="nTrials" type="number" min="1" step="1" value="2"></div><div id="bPlanBox" hidden><label for="nBlocks">Independent blocks (b)</label><input id="nBlocks" type="number" min="2" step="1" value="3"></div></div>
+      <div class="purpose"><strong>Analytical power:</strong> Exact known-covariance contrast variance, expected-MS Welch–Satterthwaite degrees of freedom (where supported). Check balanced-unit counts and validate with the R Monte Carlo script.</div>
+      <div class="twoActions"><button class="btnSubtle" type="button" id="cn12Calculate">Calculate selected goal</button> <span id="cn12Solver" class="small" role="status"></span><button class="btnSubtle" type="button" id="copySummary">Copy design summary</button><span class="small" id="copySummaryStatus" role="status"></span></div>
+      <details class="savedDesign" id="savedDesignDetails">
+        <summary>Load saved design <span class="savedDesignHint">Paste a previously copied summary · No files or account needed</span></summary>
+        <p class="small">Copy design summary includes readable settings and a restorable data block. Keep the entire text in your notes; later, paste it below and select <strong>Load design</strong>. This stays on your device—no information is uploaded.</p>
+        <label class="fieldLabel" for="savedDesignText">Copied CrossNest design summary</label>
+        <textarea id="savedDesignText" rows="6" spellcheck="false" placeholder="Paste a complete CrossNest design summary here, including the CROSSNEST_STATE_V1_BEGIN / END block."></textarea>
+        <div class="twoActions"><button class="btnSubtle" type="button" id="loadSavedDesign">Load design</button><span class="small" id="loadSavedDesignStatus" role="status" aria-live="polite"></span></div>
+      </details>
+    </section></div>
+    <div class="stageRight"><section class="panel"><div class="sectiontop"><h2>Planned fixed-effect result</h2><span class="chip">Analytical preview</span></div>
+      {% include "home/includes/crossnest_observation_workload.html" %}
+      <div class="resultFlag"><strong id="contrastTitle">Condition A+ − A−</strong><div class="small" style="margin-top:4px">Two-sided test of the raw condition difference.</div></div>
+      <div class="summaryGrid" style="margin-top:9px"><div class="summaryCard"><strong id="deltaPreview">30</strong><small>Expected difference</small></div><div class="summaryCard"><strong id="alphaPreview">0.050</strong><small>α</small></div><div class="summaryCard"><strong id="adjustedAlphaPreview">0.025</strong><small>α/k</small></div></div>
+      <div style="overflow:auto;margin-top:12px"><table class="resultsTable"><thead><tr><th>Contrast</th><th>Expected δ</th><th>SE</th><th>df</th><th>Power α</th><th>Power α/2</th><th>Power α/4</th></tr></thead><tbody><tr><td><strong>A main effect</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+      <p class="small" style="margin-top:11px"><span id="cn12PowerNote">Calculating…</span> *Degrees of freedom are approximate for crossed/nested random-factor designs. The α/k column is optional, not a recommendation to adjust a single prespecified test.</p>
+    </section></div>
+  </div>
+{% elif engine == "special33" %}
+<div class="pairedStage stage-5" id="pair-stage-5">
+      <div class="stageLeft"><section class="panel" aria-labelledby="planHeading">
+        <div class="sectiontop"><h2 id="planHeading"><span class="counter">6</span>Plan a power analysis</h2></div>
+        <div class="variableControls"><div><label for="planGoal">Calculate</label><select id="planGoal"><option>Statistical power</option><option>Required P units</option><option>Required Q units</option><option>Required R units</option><option>Required trials</option><option>Minimum detectable contrast</option></select></div><div><label for="planContrast">Target contrast</label><select id="planContrast"></select></div><div><label for="planTarget">Target power</label><input id="planTarget" type="number" value="0.80" min="0" max="1" step="0.01"></div></div>
+        <div class="resultInputs"><div><label for="planAlpha">Significance level (α)</label><input id="planAlpha" type="number" value="0.05" min="0.0001" max="1" step="0.005"></div><div><label for="planMultiplicity">Two-comparison divisor (k₂)</label><input id="planMultiplicity" type="number" value="2" min="1" max="100" step="1"></div><div><label for="planMultiplicity4">Four-comparison divisor (k₄)</label><input id="planMultiplicity4" type="number" value="4" min="1" max="100" step="1"></div></div>
+        <div class="stage5Counts" aria-label="Planned sample sizes">
+          <h3>Proposed sample sizes <span class="chip">Starting values · Not solved</span></h3>
+          <p class="small">These editable inputs are passed to Section 7 as starting values. They are not outputs from a power calculation.</p>
+          <div class="stage5CountGrid">
+            <div><label for="planCountP" id="planCountPLabel">Participants (P)</label><input id="planCountP" type="number" value="24" min="2" step="1"></div>
+            <div><label for="planCountQ" id="planCountQLabel">Adjectives (Q)</label><input id="planCountQ" type="number" value="8" min="2" step="1"></div>
+            <div><label for="planCountR" id="planCountRLabel">Faces (R)</label><input id="planCountR" type="number" value="8" min="2" step="1"></div>
+            <div><label for="planCountM">Trials per cell (m)</label><input id="planCountM" type="number" value="1" min="1" step="1"></div>
+          </div>
+        </div>
+        <div class="cn-df-selector cn33DfSelector">
+          <label class="cn-df-label" for="cnDfMode">Degrees of freedom: how should zero-variance random effects be handled?</label>
+          <select id="cnDfMode" aria-describedby="cnDfExplanation">
+            <option value="reduced" selected>Reduced model (default) — re-estimate with active variance sources</option>
+            <option value="full">Full ANOVA (PANGEA-style) — retain complete mean-square estimator</option>
+          </select>
+          <p id="cnDfExplanation" class="cn-df-explanation">The reduced-source EMS calculation estimates df using only variance components that contribute to this contrast. It is an approximation to—not an exact replication of—the fitted-model Satterthwaite test. This choice changes Section 6 analytical power only; the R simulation in Section 7 always uses its selected fitted-model test.</p>
+        </div>
+        <div class="purpose"><strong>Known-covariance power.</strong> Standard errors are calculated from the specified balanced design and covariance parameters. Degrees of freedom are approximate for crossed/nested models; validate with the exported R simulation.</div>
+        <div class="sectiontop" style="margin:12px 0 0"><button class="tab" type="button" id="cn33Calculate">Calculate selected goal</button><span class="small" id="cn33Solver" role="status"></span><button class="tab" type="button" id="copyDesign" style="background:#edf5ff;color:#2361a4">Copy design summary</button><span id="copyStatus" class="small" role="status"></span></div>
+        <details class="cn33SavedDesign" id="cn33SavedDesign">
+          <summary>Load saved design · paste an earlier CrossNest summary</summary>
+          <p class="small">Restores the design, cell means, random effects, planning sizes and simulation settings. Saved data stays on your device.</p>
+          <label for="cn33LoadText" class="fieldLabel">Saved design summary (including the settings JSON)</label>
+          <textarea id="cn33LoadText" rows="6" spellcheck="false" placeholder="Paste the complete CrossNest summary here, including BEGIN/END CROSSNEST SETTINGS JSON."></textarea>
+          <div class="sectiontop" style="margin-top:8px"><button class="tab" id="cn33LoadButton" type="button">Load design</button><span class="small" id="cn33LoadStatus" role="status" aria-live="polite"></span></div>
+        </details>
+      </section></div>
+      <div class="stageRight"><section class="panel resultPanel" aria-label="Planned contrast outputs"><div class="rotationComputationNotice" id="cn33RotationResultNotice" hidden>Rotation power uses exact population contrast variance. If the reference test is not an exact independent-unit t test, displayed z power is exploratory and requires fitted-model simulation validation.</div>
+  <div class="sectiontop"><h2>Results preview</h2><span class="chip warn">Approximate power</span></div>
+  <div class="resultOverview">
+    <div class="resultTitle"><span class="resultEyebrow">Selected target contrast</span><strong id="resultTargetLabel">A × B × C</strong><span class="resultSub" id="resultGoalLabel">Power analysis · target 0.80</span></div>
+    <div class="resultMiniCards">
+      <div><small>Target power</small><strong id="resultDesiredPower">80%</strong></div>
+      <div><small>Significance level</small><strong id="resultAlphaLabel">α = .05</strong></div>
+      <div><small>Planned power</small><strong class="pendingMetric">—</strong></div>
+    </div>
+  </div>
+  <div class="cn33DfPanel" id="cn33DfPanel" aria-label="Degrees-of-freedom method comparison">
+    <div class="cn33DfPanelHead"><strong>Degrees-of-freedom comparison</strong><span class="small" id="cn33DfContrastLabel">For the selected contrast</span></div>
+    <div class="cn33DfCards">
+      <div class="cn33DfCard" data-cn-df-card="reduced"><span class="cn33DfMethod">Reduced model <small>Default</small></span><strong id="cn33DfReducedValue">—</strong><span id="cn33DfReducedPower">—</span></div>
+      <div class="cn33DfCard" data-cn-df-card="full"><span class="cn33DfMethod">Full ANOVA <small>PANGEA-style</small></span><strong id="cn33DfFullValue">—</strong><span id="cn33DfFullPower">—</span></div>
+    </div>
+    <p class="small cn33DfPanelNote" id="cn33DfPanelNote">Both methods use the same contrast and standard error. They differ in the variance estimator used to approximate the degrees of freedom.</p>
+    <details class="cn33DfDerivation" id="cn33DfDerivation">
+      <summary>How are these df values calculated? <span>Show mean squares and weights</span></summary>
+      <div class="cn33DfDerivationBody">
+        <p><strong>Step 1 · Contrast variance.</strong> Add the contributions of the random-effect sources and residual variance. <span id="cn33DfVarianceText"></span></p>
+        <div class="cn33DfComponents" id="cn33DfComponents"></div>
+        <p><strong>Step 2 · Mean squares.</strong> Let <code>Aᵢ = aᵢ × E(MSᵢ)</code> denote the scaled expected mean square for source <code>i</code>. The estimate of the contrast variance is a weighted sum of these mean squares. Full ANOVA uses inclusion–exclusion signs; reduced EMS chooses weights subject to unbiasedness for the active variance components. <strong>A zero population variance does not necessarily remove its mean-square row:</strong> that row can still help estimate the remaining active variance sources.</p>
+        <div class="cn33DfTableScroll"><table class="cn33DfTable"><thead><tr><th>MS source</th><th>df</th><th>Scaled E(MS)</th><th>Full w</th><th>Reduced w</th><th>Full w·EMS</th><th>Reduced w·EMS</th></tr></thead><tbody id="cn33DfMSRows"></tbody></table></div>
+        <p><strong>Step 3 · Welch–Satterthwaite df.</strong> For either method, using its respective weights: <code>df ≈ V² / Σ[(wᵢ Aᵢ)² / dfᵢ]</code>, where <code>V = Var(δ̂)</code>.</p>
+        <div class="cn33DfEquations" id="cn33DfEquations"></div>
+        <p class="small">This is an expected-mean-square approximation, not the observed REML Hessian calculation used by <code>lmerTest</code>. With exact upper-unit aggregate tests, the two methods coincide. These complete-design EMS formulas are not used for rotated schedules; see the rotation test status.</p>
+      </div>
+    </details>
+  </div>
+  {% include "home/includes/crossnest_observation_workload.html" %}
+  <p class="small resultExplanation">Known-covariance estimates, contrast SE, EMS-based degrees of freedom and power are shown below for supported complete designs. Sample-size optimisation is separate.</p>
+  <div class="resultKey"><strong>25 planned contrasts</strong><span>7 factorial · 6 simple two-way interactions · 12 simple effects</span></div>
+  <div class="resultFilters" id="resultFilters" role="group" aria-label="Filter result contrasts">
+    <button type="button" class="filter active" data-result-filter="all" aria-pressed="true">All 25</button>
+    <button type="button" class="filter" data-result-filter="factorial" aria-pressed="false">Factorial (7)</button>
+    <button type="button" class="filter" data-result-filter="simple2" aria-pressed="false">Simple interactions (6)</button>
+    <button type="button" class="filter" data-result-filter="simple" aria-pressed="false">Simple effects (12)</button>
+  </div>
+  <div class="resultsScroll">
+    <table class="resultsTable">
+      <thead><tr><th>Contrast</th><th>Estimate δ</th><th>SE</th><th>df</th><th>Power at α</th><th id="adjustedResultsCol">Power at α/2</th><th id="furtherAdjustedResultsCol">Power at α/4</th></tr></thead>
+      <tbody id="resultsRows"></tbody>
+    </table>
+  </div>
+  <div class="resultFoot"><span id="resultsCount">25 contrasts</span><span id="resultAdjustNote">Power columns at α, α/2, and α/4 (defaults); fixed comparison thresholds.</span></div>
+  <div class="resultActions"><button type="button" class="disabledAction" disabled>Copy results (available after calculation)</button></div>
+</section></div>
+    </div>
+  </div>
+{% endif %}
+</div>
