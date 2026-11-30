@@ -4,6 +4,10 @@
 
 The nine calculators allow users to inspect experimental structures, specify population cell means and random-effect variance–covariance parameters, examine analytical power and sample-size alternatives, and export **R Monte Carlo simulation scripts** for fitted-model validation.
 
+## Live Website
+
+CrossNest is accessible at https://crossnest.github.io/. All calculations are performed directly in the user's web browser, with no installation required.
+
 ## Development status
 
 **v0.1 — released 29 November 2026 · Development version**
