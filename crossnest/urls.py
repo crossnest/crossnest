@@ -28,3 +28,14 @@ urlpatterns = [
     distill_path("three_fixed_three_random.html", views.calculator,
                  {"fixed_count": 3, "random_count": 3}, name="three_fixed_three_random"),
 ]
+
+# Each design has a stable static HTML example page, including while slides
+# are being prepared. The landing-page gallery also has its own static page.
+urlpatterns.append(distill_path("examples.html", views.examples_index,
+                                name="examples_index", distill_file="examples.html"))
+for (fixed_count, random_count), (slug, _) in views.CALCULATORS.items():
+    urlpatterns.append(distill_path(
+        f"examples/{slug}.html", views.example_detail,
+        {"fixed_count": fixed_count, "random_count": random_count},
+        name=f"example_{fixed_count}f_{random_count}r",
+    ))

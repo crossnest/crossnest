@@ -1,0 +1,23 @@
+{% extends "crossnest/base.html" %}
+{% load static %}
+{% block title %}Examples · CrossNest{% endblock %}
+{% block content2 %}
+<link rel="stylesheet" href="{% static 'crossnest/css/examples.css' %}">
+<main class="cn-examples-index">
+  <div class="cn-examples-heading">
+    <div class="caps">CrossNest tutorials</div>
+    <h1>Worked examples</h1>
+    <p>Choose a design to view its step-by-step slideshow, or open its interactive power calculator.</p>
+  </div>
+  <div class="cn-examples-grid">
+  {% for item in example_catalog %}
+    <article class="cn-example-card">
+      <div class="cn-example-card-icon">{{ item.fixed_count }}F × {{ item.random_count }}R</div>
+      <h2>{{ item.fixed_count }} fixed factor{% if item.fixed_count != 1 %}s{% endif %} · {{ item.random_count }} random factor{% if item.random_count != 1 %}s{% endif %}</h2>
+      <p>{% if item.slide_count %}{{ item.slide_count }} slide{% if item.slide_count != 1 %}s{% endif %} available{% else %}Slides can be added to this example.{% endif %}</p>
+      <div class="cn-example-card-actions"><a href="{{ item.url }}">View slideshow →</a><a href="{{ item.calculator_url }}">Open calculator</a></div>
+    </article>
+  {% endfor %}
+  </div>
+</main>
+{% endblock %}

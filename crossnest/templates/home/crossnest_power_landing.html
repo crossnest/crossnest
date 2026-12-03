@@ -43,6 +43,19 @@
       <div class="methodCard"><div class="methodNumber">6</div><h3>Conduct sensitivity analyses</h3><p>Vary the assumed cell means and variance–covariance parameters across plausible scenarios to see how sensitive the planned power is to those choices.</p></div>
     </div>
   </section>
+  <section class="cn-examples-teaser" aria-labelledby="cn-examples-title">
+    <div class="cn-examples-teaser-copy">
+      <div class="caps">Worked examples</div>
+      <h2 id="cn-examples-title">Explore CrossNest step by step</h2>
+      <p>Browse illustrated examples for each fixed-factor and random-factor combination. Slides are displayed directly in your browser.</p>
+      <a class="cn-example-cta" href="{% url 'crossnest:examples_index' %}">Browse all nine examples <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="cn-examples-mini-grid">
+      {% for item in example_catalog %}
+      <a href="{{ item.url }}" class="cn-examples-mini-item">{{ item.fixed_count }}F × {{ item.random_count }}R <span aria-hidden="true">→</span></a>
+      {% endfor %}
+    </div>
+  </section>
 </main>
 <script src="{% static 'crossnest/js/landing.js' %}?v=20261126-26"></script>
 {% endblock %}

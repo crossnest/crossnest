@@ -1,6 +1,12 @@
-{# One shared Step 3 panel for all calculators with 1 random factor(s). #}
-<section class="panel cn-operation-panel cn-step3 cn-step3-1r" id="cnStep3" aria-labelledby="cn-step3-title">
- <div class="cn-step3-heading"><h2 id="cn-step3-title"><span class="cn-step3-number">3</span> Rotations &amp; repetitions</h2><span class="cn-step3-tag">Design operation</span></div>
- <p class="cn-step3-help">Select a complete balanced design or independent repetitions. Rotation across random units requires at least two random factors.</p>
- {% include "home/includes/crossnest_allocation.html" with random_count=1 %}
+{# One-random-factor designs need neither crossed-unit rotations nor separate replication blocks. #}
+<section class="panel cn-operation-panel cn-step3 cn-step3-1r cn-step3-na" id="cnStep3" aria-labelledby="cn-step3-title">
+  <div class="cn-step3-heading">
+    <h2 id="cn-step3-title"><span class="cn-step3-number">3</span> Rotations &amp; repetitions</h2>
+    <span class="cn-step3-tag">Not applicable</span>
+  </div>
+  <p class="cn-step3-help">With one random factor, independent repetitions simply increase the total number of random units in Step 6, provided blocks have no separate effect. Rotation across random factors is not applicable.</p>
 </section>
+{# Retain inactive IDs for the shared engines; the user never sees or interacts with them. #}
+<div class="cn1r-compat-controls" hidden inert aria-hidden="true">
+  {% include "home/includes/crossnest_allocation.html" with random_count=1 %}
+</div>

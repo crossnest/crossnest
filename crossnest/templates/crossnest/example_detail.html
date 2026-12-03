@@ -1,0 +1,23 @@
+{% extends "crossnest/base.html" %}
+{% load static %}
+{% block title %}{{ example_title }} · CrossNest example{% endblock %}
+{% block content2 %}
+<link rel="stylesheet" href="{% static 'crossnest/css/examples.css' %}">
+<main class="cn-slideshow-page" id="cn-slideshow">
+  <nav class="cn-example-breadcrumb" aria-label="Breadcrumb"><a href="{{ example_index_url }}">All examples</a><span aria-hidden="true">/</span><span>{{ example_title }}</span></nav>
+  <header class="cn-slide-header"><div><div class="caps">Step-by-step example</div><h1>{{ example_title }}</h1><p>Follow the illustrated steps, then try the interactive calculator.</p></div><a class="cn-example-cta" href="{{ example_calculator_url }}">Open calculator →</a></header>
+  {% if example_slides %}
+  <div class="cn-slide-app" aria-label="Example slideshow" tabindex="0">
+    <div class="cn-slide-toolbar"><strong id="cn-slide-count" aria-live="polite">Slide 1 of {{ example_slides|length }}</strong><div><button id="cn-slide-fullscreen" type="button" aria-label="Toggle fullscreen">Fullscreen</button></div></div>
+    <div class="cn-slide-stage"><button class="cn-slide-nav cn-slide-prev" id="cn-slide-prev" type="button" aria-label="Previous slide">‹</button><img id="cn-slide-image" src="{{ example_slides.0.src }}" alt="Slide 1 of the {{ example_title }} example" decoding="async"><button class="cn-slide-nav cn-slide-next" id="cn-slide-next" type="button" aria-label="Next slide">›</button></div>
+    <div class="cn-slide-progress" aria-hidden="true"><div id="cn-slide-progress-fill"></div></div>
+    <div class="cn-slide-thumbnails" id="cn-slide-thumbnails" role="group" aria-label="Select a slide"></div>
+    <p class="cn-slide-help">Use the arrow keys, swipe left or right, or select a thumbnail to navigate. Press Esc to exit fullscreen.</p>
+  </div>
+  {% else %}
+  <div class="cn-slide-empty"><div class="cn-slide-empty-icon" aria-hidden="true">▧</div><h2>Slides are being prepared</h2><p>This slideshow is ready for exported PowerPoint or Canva images. Once slide images are added to the matching static folder and the site is rebuilt, they will appear here automatically.</p><a href="{{ example_calculator_url }}">Use this calculator →</a></div>
+  {% endif %}
+  {{ example_slides|json_script:"cn-slide-data" }}
+</main>
+<script src="{% static 'crossnest/js/example-slideshow.js' %}"></script>
+{% endblock %}

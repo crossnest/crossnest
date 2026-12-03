@@ -1,5 +1,5 @@
 {# Canonical visible Step 4 for all calculators with 2 fixed factors. #}
-<div class="cn-step4 cn-step4-2f" data-fixed-count="2"{% if engine == 'special33' %} id="pair-stage-3"{% elif engine == 'special21' %} id="stage-3"{% endif %}>
+<div class="cn-step4 cn-step4-2f" data-fixed-count="2" data-factor-name-labels="named"{% if engine == 'special33' %} id="pair-stage-3"{% elif engine == 'special21' %} id="stage-3"{% endif %}>
  <section class="panel cn-step4-left stageLeft">
    <div class="cn-step4-heading"><h2><span class="cn-step4-number">4</span> Expected outcomes for the factorial design</h2>
      <div class="cn-step4-tabs" role="tablist" aria-label="Mean input mode">
@@ -10,17 +10,17 @@
    {% if engine == 'special21' %}
 <div id="meanCells" class="cn-step4-mean-cells">
   <div class="meansCard"><h3>Expected cell means</h3>
-    <div class="meansTable cn-step4-mean-table"><span></span><span class="cn-step4-axis-a minus">A−</span><span class="cn-step4-axis-a plus">A+</span>
-    <span class="cn-step4-axis-b">B−</span><label for="cellmm" class="cn-visually-hidden">A− B−</label><input id="cellmm" type="number" step="any" aria-label="Mean A− B−">
-    <label for="cellpm" class="cn-visually-hidden">A+ B−</label><input id="cellpm" type="number" step="any" aria-label="Mean A+ B−">
-    <span class="cn-step4-axis-b">B+</span><label for="cellmp" class="cn-visually-hidden">A− B+</label><input id="cellmp" type="number" step="any" aria-label="Mean A− B+">
-    <label for="cellpp" class="cn-visually-hidden">A+ B+</label><input id="cellpp" type="number" step="any" aria-label="Mean A+ B+">
+    <div class="cn4-axis-key" id="cn4MeanAxes">A (columns) · B (rows)</div><div class="meansTable cn-step4-mean-table"><span></span><span class="cn-step4-axis-a minus">A−</span><span class="cn-step4-axis-a plus">A+</span>
+    <span class="cn-step4-axis-b">B−</span><label for="cellmm" class="cn-visually-hidden">A− B−</label><input id="cellmm" type="number" step="any" inputmode="decimal" aria-label="Mean A− B−">
+    <label for="cellpm" class="cn-visually-hidden">A+ B−</label><input id="cellpm" type="number" step="any" inputmode="decimal" aria-label="Mean A+ B−">
+    <span class="cn-step4-axis-b">B+</span><label for="cellmp" class="cn-visually-hidden">A− B+</label><input id="cellmp" type="number" step="any" inputmode="decimal" aria-label="Mean A− B+">
+    <label for="cellpp" class="cn-visually-hidden">A+ B+</label><input id="cellpp" type="number" step="any" inputmode="decimal" aria-label="Mean A+ B+">
     </div></div></div>
 <div id="meanEffects" class="effectGrid" hidden>
-  <div><label class="fieldLabel" for="meanmu">Grand mean μ</label><input type="number" step="any" id="meanmu"></div>
-  <div><label class="fieldLabel" for="meanA">Main effect A, δA</label><input type="number" step="any" id="meanA"></div>
-  <div><label class="fieldLabel" for="meanB">Main effect B, δB</label><input type="number" step="any" id="meanB"></div>
-  <div><label class="fieldLabel" for="meanAB">Interaction A × B, δAB</label><input type="number" step="any" id="meanAB"></div>
+  <div><label class="fieldLabel" for="meanmu">Grand mean μ</label><input type="number" step="any" inputmode="decimal" id="meanmu"></div>
+  <div><label class="fieldLabel" for="meanA">Main effect A, δA</label><input type="number" step="any" inputmode="decimal" id="meanA"></div>
+  <div><label class="fieldLabel" for="meanB">Main effect B, δB</label><input type="number" step="any" inputmode="decimal" id="meanB"></div>
+  <div><label class="fieldLabel" for="meanAB">Interaction A × B, δAB</label><input type="number" step="any" inputmode="decimal" id="meanAB"></div>
 </div>
    {% else %}
 <div id="meanInputs" class="cn-step4-mean-inputs"></div>

@@ -1,5 +1,5 @@
 {# Canonical visible Step 4 for all calculators with 1 fixed factors. #}
-<div class="cn-step4 cn-step4-1f" data-fixed-count="1"{% if engine == 'special33' %} id="pair-stage-3"{% elif engine == 'special21' %} id="stage-3"{% endif %}>
+<div class="cn-step4 cn-step4-1f" data-fixed-count="1" data-factor-name-labels="named"{% if engine == 'special33' %} id="pair-stage-3"{% elif engine == 'special21' %} id="stage-3"{% endif %}>
  <section class="panel cn-step4-left stageLeft">
    <div class="cn-step4-heading"><h2><span class="cn-step4-number">4</span> Expected outcomes for the factorial design</h2>
      <div class="cn-step4-tabs" role="tablist" aria-label="Mean input mode">
@@ -8,8 +8,8 @@
        {% else %}<div id="meanTabs" class="cn-step4-means-tabs"><button type="button" class="tab active" data-means="cells">Cell means</button><button type="button" class="tab" data-means="effects">Factorial effects</button></div>{% endif %}
      </div></div>
    {% if engine == 'special12' %}
-<div id="meanCells" class="meansTwo cn-step4-mean-cells"><div class="inputWrap"><label for="meanMinus">Condition A−</label><input id="meanMinus" type="number" step="any" value="97"></div><div class="inputWrap"><label for="meanPlus">Condition A+</label><input id="meanPlus" type="number" step="any" value="103"></div></div>
-<div id="meanEffects" class="effectGrid" hidden><div class="inputWrap"><label for="grandMean">Grand mean μ</label><input id="grandMean" type="number" step="any" value="100"></div><div class="inputWrap"><label for="meanDiff">Raw effect A, δA</label><input id="meanDiff" type="number" step="any" value="6"></div></div>
+<div id="meanCells" class="meansTwo cn-step4-mean-cells"><div class="inputWrap"><label for="meanMinus">Condition A−</label><input id="meanMinus" type="number" step="any" inputmode="decimal" value="97"></div><div class="inputWrap"><label for="meanPlus">Condition A+</label><input id="meanPlus" type="number" step="any" inputmode="decimal" value="103"></div></div>
+<div id="meanEffects" class="effectGrid" hidden><div class="inputWrap"><label for="grandMean">Grand mean μ</label><input id="grandMean" type="number" step="any" inputmode="decimal" value="100"></div><div class="inputWrap"><label for="meanDiff">Raw effect A, δA</label><input id="meanDiff" type="number" step="any" inputmode="decimal" value="6"></div></div>
    {% else %}
 <div id="meanInputs" class="cn-step4-mean-inputs"></div>
    {% endif %}
